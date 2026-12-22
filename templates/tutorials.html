@@ -18,36 +18,14 @@
 
     <ul>
         <li>
-            Depot Steckbriefe:
+            Infos zu den Depos:
             <br/>
             <ul>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Muehle-Tiefenbrunnen.pdf"> Mühle Tiefenbrunnen </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Hoch3-Witikon.pdf"> Hoch3 Witikon </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Kluspark.pdf"> Kluspark </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Kirche-Balgrist.pdf"> Kirche Balgrist </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/GZ-Riesbach-1.pdf"> GZ Riesbach </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Depot-PUK.pdf"> PUK </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Predigerkirche-Zaehringerplatz.pdf"> Predigerkirche Zähringerplatz </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Kreis-6-Quartierhaus.pdf"> Kreis 6 Quartierhaus </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Zollikerberg-Chramschopf.pdf"> Zollikerberg Chramschopf </a>
-                </li>
+                {% for depot in depots %}
+                    <li>
+                        <a href="{% url 'depot' depot.id %}"> {{ depot.name }} </a>
+                    </li>
+                {% endfor %}
             </ul>
             <br/>
         </li>
@@ -188,7 +166,7 @@
                     <a target="_blank" href="{% config "business_regulations"|safe %}"> {% trans "Betriebsreglement" %} </a>
                 </li>
                 <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/210414-GV-Pura-Verdura-Protokoll.pdf"> Protokoll 2. GV 2021 </a>
+                    Weiteres zur Genossenschaft findet ihr auf<a target="_blank" href="https://puraverdura.ch/"> {% trans "unserer Webseite" %} </a>
                 </li>
             </ul>
         </li>
