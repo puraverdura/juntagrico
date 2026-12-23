@@ -216,8 +216,8 @@ ORGANISATION_WEBSITE = {
     'url': "https://www.puraverdura.ch"
 }
 
-BUSINESS_REGULATIONS = "https://wordpress.puraverdura.ch/wp-content/uploads/Betriebsreglement-Pura-Verdura-2022-05-24.pdf"
-BYLAWS = "https://wordpress.puraverdura.ch/wp-content/uploads/Statuten-PuraVerdura-2024.pdf"
+BUSINESS_REGULATIONS = "https://www.puraverdura.ch/documents/Betriebsreglement-Pura-Verdura-2022-05-24.pdf"
+BYLAWS = "https://www.puraverdura.ch/documents/Statuten-PuraVerdura-2024.pdf"
 STYLES = {'static': ['css/individual.css']}
 STORAGES = {
     "default": {
