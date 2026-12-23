@@ -18,74 +18,52 @@
 
     <ul>
         <li>
-            Depot Steckbriefe:
+            Infos zu den Depos:
             <br/>
             <ul>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Muehle-Tiefenbrunnen.pdf"> Mühle Tiefenbrunnen </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Hoch3-Witikon.pdf"> Hoch3 Witikon </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Kluspark.pdf"> Kluspark </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Kirche-Balgrist.pdf"> Kirche Balgrist </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/GZ-Riesbach-1.pdf"> GZ Riesbach </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Depot-PUK.pdf"> PUK </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Predigerkirche-Zaehringerplatz.pdf"> Predigerkirche Zähringerplatz </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Kreis-6-Quartierhaus.pdf"> Kreis 6 Quartierhaus </a>
-                </li>
-                <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Zollikerberg-Chramschopf.pdf"> Zollikerberg Chramschopf </a>
-                </li>
+                {% for depot in depots %}
+                    <li>
+                        <a href="{% url 'depot' depot.id %}"> {{ depot.name }} </a>
+                    </li>
+                {% endfor %}
             </ul>
             <br/>
         </li>
         <li>
-            <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Auslieferungen-2026-2027_def.pdf"> Lieferplan 7. Betriebsjahr </a>
+            <a href="https://assets.puraverdura.ch/d/Auslieferungen-2026-2027_def.pdf"> Lieferplan 7. Betriebsjahr </a>
             <br/>
             <br/>
         </li>
         <li>
-            <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Anfahrt-Pura-Verdura.pdf"> Anfahrtsplan Pura Verdura </a>
+            <a href="https://assets.puraverdura.ch/d/Anfahrt-Pura-Verdura.pdf"> Anfahrtsplan Pura Verdura </a>
             <br/>
             <br/>
         </li>
         <li>
             Du musst einen Einsatz absagen? Wie trete ich mit anderen Genossenschaftsmitgliedern in Kontakt? 
             <br/>
-            <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Richtlinien-Mailkommunikation.pdf"> Anleitung E-Mail Kommunikation </a>
+            <a href="https://assets.puraverdura.ch/d/Richtlinien-Mailkommunikation.pdf"> Anleitung E-Mail Kommunikation </a>
             <br/>
             <br/>
         </li>
         <li>
             Wie melde ich mich vom E-Mail Verteiler: springer@puraverdura.ch ab?
             <br/>
-            <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Abmelden-Springer.pdf"> Anleitung Abmeldung Springer-Liste </a>
+            <a href="https://assets.puraverdura.ch/d/Abmelden-Springer.pdf"> Anleitung Abmeldung Springer-Liste </a>
             <br/>
             <br/>
         </li>
         <li>
             Wie mache ich meine E-Mail Adresse sichtbar / unsichtbar für andere Genossenschaftsmitglieder?
             <br/>
-            <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Anleitung-Opt-Out-Puraverdura.pdf"> Anleitung Opt-Out E-Mail Liste </a>
+            <a href="https://assets.puraverdura.ch/d/Anleitung-Opt-Out-Puraverdura.pdf"> Anleitung Opt-Out E-Mail Liste </a>
             <br/>
             <br/>
         </li>
         <li>
             Statt oder neben den klassischen 16 Arbeitseinsätzen gibt es die sogenannten Koordinations-Jobs. Dies sind Jobs, wo ihr eure Einsätze über die Koordination von wichtigen Aufgaben leistet oder sogar einen gratis Ernteanteil („Arbeitsabo“) erhält.
             <br/>
-            <a href="https://wordpress.puraverdura.ch/wp-content/uploads/Koordinations-Jobs.pdf"> Übersicht Koordinationsjobs </a>
+            <a href="https://assets.puraverdura.ch/d/Koordinations-Jobs.pdf"> Übersicht Koordinationsjobs </a>
             <br/>
             <br/>
         </li>
@@ -175,12 +153,11 @@
             <br/> 
         </li>
         <li>
-            FAQs: <br/>
-            <a href="https://wordpress.puraverdura.ch/wp-content/uploads/FAQ_Pura-Verdura.pdf">https://wordpress.puraverdura.ch/wp-content/uploads/FAQ_Pura-Verdura.pdf</a>
-        </li>
-        <li>
             Zur Genossenschaft:
             <ul>
+                <li> 
+                    <a target="_blank" href="https://www.puraverdura.ch/documents/FAQ_Pura-Verdura.pdf"> FAQ </a>
+                </li>
                 <li> 
                     <a target="_blank" href="{% config "bylaws"|safe %}"> {% trans "Statuten" %} </a>
                 </li>
@@ -188,7 +165,7 @@
                     <a target="_blank" href="{% config "business_regulations"|safe %}"> {% trans "Betriebsreglement" %} </a>
                 </li>
                 <li> 
-                    <a href="https://wordpress.puraverdura.ch/wp-content/uploads/210414-GV-Pura-Verdura-Protokoll.pdf"> Protokoll 2. GV 2021 </a>
+                    Weiteres zur Genossenschaft findet ihr auf<a target="_blank" href="https://puraverdura.ch/"> {% trans "unserer Webseite" %} </a>
                 </li>
             </ul>
         </li>
