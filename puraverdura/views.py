@@ -1,5 +1,6 @@
 from django.contrib.auth.decorators import login_required, permission_required
 from django.http import HttpResponse
+from juntagrico.entity.depot import Depot
 from juntagrico.entity.member import Member
 from django.shortcuts import render
 from puraverdura.views_subscription import cancel_subscription
@@ -14,7 +15,8 @@ def filters_emails(request):
 
 @login_required
 def tutorials(request):
-    return render(request, 'tutorials.html', {})
+    depots = Depot.objects.filter(visible=True).order_by('sort_order', 'name')
+    return render(request, 'tutorials.html', {'depots': depots})
 
 @login_required
 def cancel_membership(request):
