@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load juntagrico.config %}
+{% block page_title %}
+    <h3>
+        {% trans "Exporte" %}
+    </h3>
+{% endblock %}
+{% block content %}
+{% vocabulary "member_pl" as v_member_pl %}
+{% vocabulary "share" as v_share %}
+{% vocabulary "share_pl" as v_share_pl %}
+{% vocabulary "subscription" as v_subscription %}
+{% vocabulary "subscription_pl" as v_subscription_pl %}
+    {# the exports juntagrico removed in 2.0, with directions to their replacement in the admin (as on the 1.7 page) #}
+    {% vocabulary "assignment_pl" as v_assignment_pl %}
+    <h4>Exporte</h4>
+    <div class="row mb-4">
+        <div class="col-md-3">
+            {{ v_member_pl }}
+        </div>
+        <div class="col-md-3">
+        </div>
+        <div class="col-md-6">
+            <div class="alert alert-warning">
+                {% trans "Neu: Datenverwaltung" %}
+                <a href="{% url 'admin:juntagrico_member_changelist' %}">&rarr; {{ v_member_pl }}</a>
+                {% trans "&rarr; Exportieren (oben rechts)" %}
+                {% trans "&rarr; Ressource:" %} "{{ v_member_pl }}"
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-3">
+            {% blocktrans %}{{ v_member_pl }} mit {{ v_assignment_pl }} und Tätigketsbereichen{% endblocktrans %}
+        </div>
+        <div class="col-md-3">
+        </div>
+        <div class="col-md-6">
+            <div class="alert alert-warning">
+                {% trans "Neu: Datenverwaltung" %}
+                <a href="{% url 'admin:juntagrico_member_changelist' %}">&rarr; {{ v_member_pl }}</a>
+                {% trans "&rarr; Exportieren (oben rechts)" %}
+                {% trans "&rarr; Ressource:" %} "{{ v_member_pl }} {% trans "mit ..." %}"
+            </div>
+        </div>
+    </div>
+    {% config "enable_shares" as c_enable_shares %}
+    {% if c_enable_shares %}
+        <div class="row mb-4">
+            <div class="col-md-3">
+                {{ v_share_pl }}
+            </div>
+            <div class="col-md-3">
+            </div>
+            <div class="col-md-6">
+                <div class="alert alert-warning">
+                    {% trans "Neu: Datenverwaltung" %}
+                    <a href="{% url 'admin:juntagrico_share_changelist' %}">&rarr; {{ v_share_pl }}</a>
+                    {% trans "&rarr; Exportieren (oben rechts)" %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+    <div class="row mb-4">
+        <div class="col-md-3">
+            {{ v_subscription_pl }}
+        </div>
+        <div class="col-md-3">
+        </div>
+        <div class="col-md-6">
+            <div class="alert alert-warning">
+                {% trans "Neu: Datenverwaltung" %}
+                <a href="{% url 'admin:juntagrico_subscription_changelist' %}">&rarr; {{ v_subscription_pl }}</a>
+                {% trans "&rarr; Exportieren (oben rechts)" %}
+            </div>
+        </div>
+    </div>
+        <h4>Exporte für Email Octopus</h4>
+     <div class="row mb-4">
+        <div class="col-md-3">
+            Alle {{ v_member_pl }}
+        </div>
+        <div class="col-md-9">
+            <a href="{% url 'export-all-members-for-email' %}">
+                {% trans "exportieren" %}
+            </a>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-3">
+           {{ v_subscription }}-Bezieher:innen (inkl. Mitabonnent:innen)
+        </div>
+        <div class="col-md-9">
+            <a href="{% url 'export-members-with-sub-for-email' %}">
+                {% trans "exportieren" %}
+            </a>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-3">
+           Alle mit {{ v_share }}
+        </div>
+        <div class="col-md-9">
+            <a href="{% url 'export-members-with-shares-for-email' %}">
+                {% trans "exportieren" %}
+            </a>
+        </div>
+    </div>
+{% endblock %}

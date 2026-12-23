@@ -1,0 +1,13 @@
+{% extends "juntagrico/subscription/create/select_start_date.html" %}
+{% load i18n %}
+{% load puraverdura.temporal %}
+
+{% block intro %}
+    {% start_of_business_year as start_date_current_year %}
+    {% trans "Info" %}:
+    {% blocktrans trimmed %}
+        Die aktuelle Saison ist am {{ start_date_current_year }} gestartet.
+        Es ist jedoch möglich, noch unter dem Jahr einzusteigen (zu einem entsprechend reduzierten Preis).
+        Bitte gib hier Dein gewünschtes Startdatum an.
+    {% endblocktrans %}
+{% endblock %}

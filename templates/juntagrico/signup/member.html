@@ -1,0 +1,25 @@
+{% extends "juntagrico/signup/member.html" %}
+{% load i18n %}
+{% load juntagrico.config %}
+
+{% block intro_with_shares %}
+    {% config "share_price" as c_share_price %}
+    {% blocktrans trimmed with v_share=vocabulary.share v_share_pl=vocabulary.share_pl %}
+        <ul>
+            <li>Damit Du Teil unserer Genossenschaft werden kannst wirst du im ersten Jahr einen {{ v_share }} in der Höhe von CHF {{ c_share_price }} erwerben.</li>
+            <li> Beim Austritt wird Dir diese Summe wieder rückerstattet.</li>
+            <li>Die {{ v_share_pl }} sind das Kapital, das vor allem zur Finanzierung von Investitionen – zum Beispiel Infrastruktur – verwendet wird.</li>
+        </ul>
+    {% endblocktrans %}
+{% endblock %}
+
+{% block intro_2 %}
+{% endblock %}
+
+{% block read_instructions %}
+{% endblock %}
+
+{% block content %}
+    {{ block.super }}
+    <p style="font-size: 16.5px">Deine Mitgliedschaft wird erst nach Zahlung des Anteilscheins und des Abopreises bestätigt. In den nächsten Schritten kannst du dein Depot und Ernteanteil auswählen</p>
+{% endblock %}

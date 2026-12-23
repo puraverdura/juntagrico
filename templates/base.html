@@ -2,11 +2,9 @@
 {% load static %}
 {% load juntagrico.common %}
 {% load juntagrico.config %}
+{% load juntagrico.snippets %}
 {% load juntagrico.menu %}
-{% depot_admin request as qs_depot_admin %}
-{% area_admin request as qs_area_admin %}
-{% messages request as l_messages %}
-{% show_admin_menu request as b_show_admin_menu %}
+{% widgets_menu request as widgets_menu %}
 
 <!DOCTYPE html>
 <html lang="de">
@@ -18,11 +16,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <link rel="shortcut icon" href="{% config "favicon" %}"/>
         <link href="{% config "bootstrap" %}" rel="stylesheet"/>
-        <link href="{% static 'juntagrico/external/mid/css/materialdesignicons.min.css' %}" rel="stylesheet"/>
-        <link href="{% static 'juntagrico/external/ionicons-2.0.1/css/ionicons.min.css' %}" rel="stylesheet"/>
-        <link href="{% static 'juntagrico/external/font-awesome-5.3.1/css/all.min.css' %}" rel="stylesheet"/>
+        <link href="{% static 'juntagrico/external/bootstrap-icons/bootstrap-icons.min.css' %}" rel="stylesheet">
         <link href="{% static 'juntagrico/external/cc/cookieconsent.min.css' %}" rel="stylesheet"/>
-        <link href="{% static 'juntagrico/external/datatables.min.css' %}" rel="stylesheet"/>
+        <link href="{% static 'juntagrico/external/datatables/datatables.min.css' %}" rel="stylesheet"/>
         {% block styles %}
         {% endblock %}
         <link href="{% static 'juntagrico/css/juntagrico.css' %}" rel="stylesheet"/>
@@ -35,6 +31,9 @@
         {% for static_style in static_styles %}
             <link href="{% static static_style %}" rel="stylesheet"/>
         {% endfor %}
+        {# include library early for form media #}
+        <script type="text/javascript" src="{% static 'juntagrico/external/jquery/jquery-3.7.1.min.js' %}">
+        </script>
     </head>
     <body id="{{ request|view_name }}" class="{% block body_extra_classes %}{% endblock %}">
         {% if IS_STAGING %}
@@ -53,22 +52,18 @@
             </div>
             <div class="row d-md-none">
                 <nav class="navbar navbar-expand-md col-sm-12">
-                      <a class="navbar-brand" href="/my/home">{{ request.site.name }}</a>
+                    <a class="navbar-brand" href="{% url 'home' %}">{{ request.site.name }}</a>
 
-                {% block small_menu_content %}
-                      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                        <i class="mdi mdi-menu">
-                        </i>
-                      </button>
+                    {% block small_menu_content %}
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                            <i class="bi bi-list"></i>
+                        </button>
 
-                      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                            {% include "menu/user_menu.html" %}
-                            {% if b_show_admin_menu %}
-                                {% include "menu/admin_menu.html" %}
-                            {% endif %}
-                      </div>
-                {% endblock %}
-                    </nav>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            {% include "juntagrico/menu/navigation.html" %}
+                        </div>
+                    {% endblock %}
+                </nav>
             </div>
             <div class="logo-row row d-none d-md-block">
                 <div class="logo-col col-md-12">
@@ -85,7 +80,7 @@
                             {% blocktrans trimmed with fn=request.user.member.first_name ln=request.user.member.last_name %}
                             Du imitierst derzeit den Benutzer “{{ fn }} {{ ln }}”.
                             {% endblocktrans %}
-                            <a href="/impersonate/stop">
+                            <a href="{% url 'impersonate-stop' %}">
                                 {% trans "Beende dies hier" %}
                             </a>
                             .
@@ -99,6 +94,7 @@
                 {% block all_page_title %}
                     <div class="page-title offset-md-3 col-md-9">
                         {% block page_title %}
+                            <h3>{{ page_title }}</h3>
                         {% endblock %}
                     </div>
                 {% endblock %}
@@ -106,19 +102,18 @@
             <div class="allcontent row">
                 {% block allcontent %}
                     <div class="sidebar col-md-3 d-none d-md-block">
-                        {% include "menu/user_menu.html" %}
-                        {% if b_show_admin_menu %}
-                            {% include "menu/admin_menu.html" %}
-                        {% endif %}
-                        {% include "widgets/assignements.html" %}
-                        {% include "widgets/jobs.html" %}
+                        {% block menu %}
+                            {% include "juntagrico/menu/navigation.html" %}
+                            {{ widgets_menu }}
+                        {% endblock %}
                     </div>
                     <div class="content-container col-md-9 col-sm-12">
                         <div class="messages row">
                             <div class="col-md-12">
-                                {% for message in l_messages %}
-                                    {{ message }}
+                                {% for message in messages %}
+                                    {% alert message %}
                                 {% endfor %}
+                                {% block messages %}{% endblock %}
                             </div>
                         </div>
                         <div class="content row">
@@ -132,16 +127,13 @@
             </div>
             <div class="footer row">
                 {% block footer_content %}
-                 <div class="sidebar col-sm-12 d-md-none">
-                        {% include "widgets/assignements.html" %}
-                        {% include "widgets/jobs.html" %}
+                    <div class="sidebar col-sm-12 d-md-none">
+                        {{ widgets_menu }}
                     </div>
                 {% endblock %}
             </div>
         </div>
-        <script type="text/javascript" src="{% static 'juntagrico/external/jquery-3.3.1/jquery-3.3.1.min.js' %}">
-        </script>
-        <script type="text/javascript" src="{% static 'juntagrico/external/bootstrap-4.3.1/js/bootstrap.bundle.min.js' %}">
+        <script type="text/javascript" src="{% static 'juntagrico/external/bootstrap/js/bootstrap.bundle.min.js' %}">
         </script>
         <script type="text/javascript" src="{% url 'js-i18n' %}">
         </script>
