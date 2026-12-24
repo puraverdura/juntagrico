@@ -1,5 +1,0 @@
-{% extends "snippets/snippet_jobs.html" %}
-{% load puraverdura.math %}
-{% block job_status %}
-<img alt="{{ job.occupied_slots }} / {{ job.slots }}" src="/static/img/status_{{ job.status_percentage|quartile }}_cropped.png"/>
-{% endblock %}
