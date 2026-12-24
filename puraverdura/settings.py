@@ -245,15 +245,15 @@ BUSINESS_YEAR_START = {"day": 1, "month": 4}
 BUSINESS_YEAR_CANCELATION_MONTH = 1
 MEMBERSHIP_END_MONTH = 12
 USE_JOB_STATUS_IMAGES = True
-IMAGES = {'status_100': '/static/img/status_100_cropped.png',
-          'status_75': '/static/img/status_75_cropped.png',
-          'status_50': '/static/img/status_50_cropped.png',
-          'status_25': '/static/img/status_25_cropped.png',
-          'status_0': '/static/img/status_0_cropped.png',
-          'single_full': '/static/img/schaufel_pickel_colored.png',
-          'single_empty': '/static/img/schaufel_pickel_gray.png',
-          'single_core': '/static/img/schaufel_pickel_colored.png',
-          'core': '/static/img/samen_iconized.png'}
+# IMAGES = {'status_100': '/static/img/status_100_cropped.png',
+        #  'status_75': '/static/img/status_75_cropped.png',
+        #  'status_50': '/static/img/status_50_cropped.png',
+        #  'status_25': '/static/img/status_25_cropped.png',
+        #  'status_0': '/static/img/status_0_cropped.png',
+        # 'single_full': '/static/img/schaufel_pickel_colored.png',
+        #  'single_empty': '/static/img/schaufel_pickel_gray.png',
+        #  'single_core': '/static/img/schaufel_pickel_colored.png',
+        #  'core': '/static/img/samen_iconized.png'}
 
 GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY")
 
