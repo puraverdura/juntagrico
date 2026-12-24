@@ -4,8 +4,10 @@
     background-repeat: no-repeat;
     display: inline-block;
     height: 125px;
+    width: 250px;
 }
 
 .navbar-brand .juntagrico-logo {
     height: 100px;
+    width: 200px;
 }
