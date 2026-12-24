@@ -3,8 +3,11 @@
     background-size: contain;
     background-repeat: no-repeat;
     display: inline-block;
-    /*width: 547px;
-    height: 250px;*/
-    width: 274px;
     height: 125px;
+    width: 250px;
+}
+
+.navbar-brand .juntagrico-logo {
+    height: 100px;
+    width: 200px;
 }
