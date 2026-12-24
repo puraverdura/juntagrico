@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     'puraverdura',
     'juntagrico_pg',
     'juntagrico_badges',
+    'juntagrico_pulse',
     'juntagrico',
     'import_export',
     'impersonate',
@@ -111,6 +112,7 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'juntagrico_pulse.middleware.RequireSurveyCompletionMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'impersonate.middleware.ImpersonateMiddleware',
     'django.contrib.sites.middleware.CurrentSiteMiddleware'

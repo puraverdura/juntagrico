@@ -57,4 +57,6 @@ urlpatterns = [
 
     # override profile (trailing forward slach is important)
     # path('my/profile/', puraverdura.profile, name='profile'),
+
+    path('pulse/', include('juntagrico_pulse.urls')),
 ]
